@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Navigation Portal</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#eef2f7;color:#222;transition:.3s}
+header{background:#0d6efd;color:#fff;padding:20px;text-align:center}
+nav{display:flex;justify-content:center;gap:15px;background:#084298;padding:10px}
+nav a{color:#fff;text-decoration:none;font-weight:bold}
+.container{padding:20px;max-width:900px;margin:auto}
+input{width:100%;padding:10px;border:1px solid #aaa;border-radius:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px}
+.card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 8px #bbb;transition:.3s}
+.card:hover{transform:scale(1.04)}
+button{margin-top:15px;padding:10px 15px;border:none;background:#0d6efd;color:#fff;border-radius:5px;cursor:pointer}
+footer{text-align:center;background:#0d6efd;color:#fff;padding:15px;margin-top:20px}
+.dark{background:#1d1d1d;color:#fff}
+.dark .card{background:#333;color:#fff}
+.dark input{background:#444;color:#fff;border:1px solid #666}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏫 Campus Navigation & Information Portal</h1>
+<p>Find Courses and Campus Blocks Easily</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Courses</a>
+<a href="#">Map</a>
+<a href="#">Contact</a>
+</nav>
+
+<div class="container">
+
+<input id="search" type="text" placeholder="🔍 Search Course..." onkeyup="searchCourse()">
+
+<div class="grid" id="list">
+
+<div class="card">
+<h3>💻 BCA</h3>
+<p>Block A</p>
+</div>
+
+<div class="card">
+<h3>📊 B.Sc Data Science</h3>
+<p>Block B</p>
+</div>
+
+<div class="card">
+<h3>🖥️ B.Sc Computer Science</h3>
+<p>Block C</p>
+</div>
+
+<div class="card">
+<h3>💼 BBA</h3>
+<p>Block D</p>
+</div>
+
+<div class="card">
+<h3>💰 B.Com</h3>
+<p>Block E</p>
+</div>
+
+<div class="card">
+<h3>📚 BA English</h3>
+<p>Block F</p>
+</div>
+
+</div>
+
+<h2>🗺 Campus Blocks</h2>
+<ul>
+<li>📍 Block A - Computer Applications</li>
+<li>📍 Block B - Data Science</li>
+<li>📍 Block C - Computer Science</li>
+<li>📍 Block D - Management</li>
+<li>📍 Block E - Commerce</li>
+<li>📍 Block F - Arts</li>
+</ul>
+
+<button onclick="toggleMode()">🌙 Dark Mode</button>
+
+</div>
+
+<footer>
+📞 Help Desk: +91 98765 43210 | ✉ campus@college.edu
+</footer>
+
+<script>
+function searchCourse(){
+let input=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+cards.forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(input)?"block":"none";
+});
+}
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
